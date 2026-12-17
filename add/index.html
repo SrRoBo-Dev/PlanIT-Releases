@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Añadir amigo en PlanIT</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:32px 20px;max-width:420px;margin:auto;color:#16201A}h1{font-size:22px}code{font-size:18px;background:#E3F1E8;padding:4px 8px;border-radius:8px}a.b{display:block;margin:14px 0;padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-weight:600;background:#1B7340;color:#fff}a.s{background:#E3F1E8;color:#14552E}</style></head>
+<body><h1 id="t">Enlace no válido</h1>
+<a class="b" id="open" hidden>Abrir en PlanIT</a>
+<a class="b s" id="dl" hidden>Descargar PlanIT</a>
+<p id="p" hidden>Si ya tienes la app, se abrirá con la etiqueta escrita: solo tienes que tocar «Añadir».</p>
+<script>
+// Enlace: .../add/#nombre-12345. La etiqueta va en el fragmento: no se envía a ningún servidor.
+var m = /^#([a-z0-9_]{3,20})-(\d{5})$/.exec(location.hash);
+if (m) {
+  var tag = m[1] + "#" + m[2];
+  var down = "https://github.com/SrRoBo-Dev/PlanIT-Releases/releases/latest";
+  var intent = "intent://people?mode=friend&tag=" + encodeURIComponent(tag) + "#Intent;scheme=planit;package=com.PlanIT.app;S.browser_fallback_url=" + encodeURIComponent(down) + ";end";
+  var t = document.getElementById("t");
+  t.textContent = "Añade a ";
+  var c = document.createElement("code"); c.textContent = tag; t.appendChild(c); t.appendChild(document.createTextNode(" en PlanIT"));
+  document.getElementById("open").href = intent;
+  document.getElementById("dl").href = down;
+  ["open", "dl", "p"].forEach(function (i) { document.getElementById(i).hidden = false; });
+  if (/Android/i.test(navigator.userAgent)) location.href = intent;
+}
+</script></body></html>
