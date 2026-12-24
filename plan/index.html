@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abrir plan en PlanIT</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#1d1b20; --muted:#625b71; --primary:#6750a4; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d1b20; --fg:#e6e0e9; --muted:#cac4d0; --primary:#d0bcff; --on:#381e72; } }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:360px; padding:24px; text-align:center; }
+  a.btn { display:inline-block; margin:16px 0 8px; padding:14px 28px; border-radius:999px; background:var(--primary); color:var(--on); font-weight:600; text-decoration:none; min-height:48px; box-sizing:border-box; }
+  p { color:var(--muted); margin:8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Te han compartido un plan</h1>
+  <p id="msg">Ábrelo en PlanIT. Solo lo verás si estás invitado.</p>
+  <a id="open" class="btn" href="#" hidden>Abrir en PlanIT</a>
+  <p>¿No tienes la app? Pide el enlace de descarga a quien te lo envió.</p>
+</main>
+<script>
+// Solo lleva el identificador del plan en el fragmento (#), que el navegador no envía a ningún servidor. Ningún dato del plan sale en esta página.
+(function () {
+  var id = location.hash.slice(1);
+  var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+  var a = document.getElementById("open");
+  if (!ok) { document.getElementById("msg").textContent = "El enlace no es válido."; return; }
+  a.href = "intent://plan/" + id + "#Intent;scheme=planit;package=com.PlanIT.app;end";
+  a.hidden = false;
+})();
+</script>
+</body>
+</html>
