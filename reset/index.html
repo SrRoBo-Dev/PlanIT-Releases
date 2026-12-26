@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Contraseña nueva en PlanIT</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#1d1b20; --muted:#625b71; --primary:#6750a4; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d1b20; --fg:#e6e0e9; --muted:#cac4d0; --primary:#d0bcff; --on:#381e72; } }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:360px; padding:24px; text-align:center; }
+  [hidden] { display:none !important; }
+  a.btn { display:inline-block; margin:16px 0 8px; padding:14px 28px; border-radius:999px; background:var(--primary); color:var(--on); font-weight:600; text-decoration:none; min-height:48px; box-sizing:border-box; }
+  p { color:var(--muted); margin:8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pon una contraseña nueva</h1>
+  <p id="msg">Abre este enlace en el móvil donde tienes PlanIT. Sirve una sola vez y caduca a las 24 horas. No se lo pases a nadie: con él se entra en tu cuenta.</p>
+  <a id="open" class="btn" href="#" hidden>Abrir PlanIT</a>
+  <p>¿No tienes la app? Pide el enlace de descarga a quien te lo envió.</p>
+</main>
+<script>
+// El usuario y el código van en el fragmento (#), que el navegador no envía a ningún servidor. La página no los enseña ni los guarda.
+(function () {
+  var m = /^([a-z0-9_]{3,20}-\d{5})\.([a-z0-9]{4}(?:-[a-z0-9]{4}){3})$/.exec(location.hash.slice(1));
+  if (!m) { document.getElementById("msg").textContent = "El enlace no es válido. Pide otro."; return; }
+  var a = document.getElementById("open");
+  a.href = "intent://reset?u=" + m[1] + "&c=" + m[2] + "#Intent;scheme=planit;package=com.PlanIT.app;end";
+  a.hidden = false;
+})();
+</script>
+</body>
+</html>
