@@ -6,29 +6,42 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Contraseña nueva en PlanIT</title>
+<title>Contraseña nueva · PlanIT</title>
 <style>
-  :root { color-scheme: light dark; --bg:#fff; --fg:#1d1b20; --muted:#625b71; --primary:#6750a4; --on:#fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1d1b20; --fg:#e6e0e9; --muted:#cac4d0; --primary:#d0bcff; --on:#381e72; } }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
-  main { max-width:360px; padding:24px; text-align:center; }
+  :root { color-scheme:light dark; --bg:#F1F5FA; --fg:#1C1F26; --muted:#5E636D; --soft:#DAE7FE; --primary:#234485; --on:#fff; }
+  @media (prefers-color-scheme:dark) { :root { --bg:#0E1115; --fg:#EDF0F6; --muted:#999FA9; --soft:#27344B; --primary:#9BBBF5; --on:#131B29; } }
+  body { margin:0; min-height:100vh; min-height:100dvh; display:grid; place-items:center; background:var(--bg); color:var(--fg); font:17px/1.4 -apple-system,system-ui,sans-serif; }
+  main { box-sizing:border-box; width:calc(100% - 32px); max-width:380px; padding:32px 24px; text-align:center; }
+  svg { width:56px; height:56px; color:var(--muted); }
+  h1 { margin:12px 0 8px; font-size:22px; letter-spacing:-.3px; line-height:1.25; overflow-wrap:anywhere; }
+  p { margin:8px 0 0; color:var(--muted); }
+  a { display:block; margin-top:20px; padding:13px 20px; border-radius:14px; background:var(--primary); color:var(--on); font-weight:600; text-decoration:none; }
+  a + a.second { margin-top:10px; }
+  a.second { background:var(--soft); color:var(--primary); }
+  a:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
   [hidden] { display:none !important; }
-  a.btn { display:inline-block; margin:16px 0 8px; padding:14px 28px; border-radius:999px; background:var(--primary); color:var(--on); font-weight:600; text-decoration:none; min-height:48px; box-sizing:border-box; }
-  p { color:var(--muted); margin:8px 0; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Pon una contraseña nueva</h1>
-  <p id="msg">Abre este enlace en el móvil donde tienes PlanIT. Sirve una sola vez y caduca a las 24 horas. No se lo pases a nadie: con él se entra en tu cuenta.</p>
-  <a id="open" class="btn" href="#" hidden>Abrir PlanIT</a>
-  <p>¿No tienes la app? Pide el enlace de descarga a quien te lo envió.</p>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="icon"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+  <h1 id="title">Elige una contraseña nueva</h1>
+  <p id="msg">Abre este enlace en el móvil donde tienes PlanIT. Sirve una sola vez y caduca a las 24 horas. No lo compartas: da acceso a tu cuenta.</p>
+  <a id="open" href="#" hidden>Abrir PlanIT</a>
+  <p id="more">¿No tienes la app? Pide el enlace de descarga a quien te lo envió.</p>
 </main>
 <script>
 // El usuario y el código van en el fragmento (#), que el navegador no envía a ningún servidor. La página no los enseña ni los guarda.
 (function () {
+  function invalid(text) {
+    document.title = "Enlace no válido · PlanIT";
+    document.getElementById("icon").innerHTML = '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/>';
+    document.getElementById("title").textContent = "Este enlace no funciona";
+    document.getElementById("msg").textContent = text;
+    document.getElementById("more").hidden = true;
+  }
   var m = /^([a-z0-9_]{3,20}-\d{5})\.([a-z0-9]{4}(?:-[a-z0-9]{4}){3})$/.exec(location.hash.slice(1));
-  if (!m) { document.getElementById("msg").textContent = "El enlace no es válido. Pide otro."; return; }
+  if (!m) return invalid("Puede estar incompleto. Pide otro a quien administra PlanIT.");
   var a = document.getElementById("open");
   a.href = "intent://reset?u=" + m[1] + "&c=" + m[2] + "#Intent;scheme=planit;package=com.PlanIT.app;end";
   a.hidden = false;

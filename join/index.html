@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Entrar en un grupo · PlanIT</title>
+<style>
+  :root { color-scheme:light dark; --bg:#F1F5FA; --fg:#1C1F26; --muted:#5E636D; --soft:#DAE7FE; --primary:#234485; --on:#fff; }
+  @media (prefers-color-scheme:dark) { :root { --bg:#0E1115; --fg:#EDF0F6; --muted:#999FA9; --soft:#27344B; --primary:#9BBBF5; --on:#131B29; } }
+  body { margin:0; min-height:100vh; min-height:100dvh; display:grid; place-items:center; background:var(--bg); color:var(--fg); font:17px/1.4 -apple-system,system-ui,sans-serif; }
+  main { box-sizing:border-box; width:calc(100% - 32px); max-width:380px; padding:32px 24px; text-align:center; }
+  svg { width:56px; height:56px; color:var(--muted); }
+  h1 { margin:12px 0 8px; font-size:22px; letter-spacing:-.3px; line-height:1.25; overflow-wrap:anywhere; }
+  p { margin:8px 0 0; color:var(--muted); }
+  a { display:block; margin-top:20px; padding:13px 20px; border-radius:14px; background:var(--primary); color:var(--on); font-weight:600; text-decoration:none; }
+  a + a.second { margin-top:10px; }
+  a.second { background:var(--soft); color:var(--primary); }
+  a:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="icon"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></svg>
+  <h1 id="title">Te han invitado a un grupo</h1>
+  <p id="msg">Se abrirá PlanIT y verás el grupo antes de entrar. Si no tienes la app, instálala, crea tu cuenta y vuelve a tocar este enlace.</p>
+  <a id="open" href="#" hidden>Abrir en PlanIT</a>
+  <a id="more" class="second" href="https://github.com/SrRoBo-Dev/PlanIT-Releases/releases/latest">Descargar PlanIT</a>
+</main>
+<script>
+// Enlace: .../join/#código. El código va en el fragmento: no se envía a ningún servidor.
+(function () {
+  function invalid(text) {
+    document.title = "Enlace no válido · PlanIT";
+    document.getElementById("icon").innerHTML = '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/>';
+    document.getElementById("title").textContent = "Este enlace no funciona";
+    document.getElementById("msg").textContent = text;
+    document.getElementById("more").hidden = true;
+  }
+  var m = /^#([A-Za-z0-9_-]{22})$/.exec(location.hash);
+  if (!m) return invalid("Puede estar incompleto. Pide que te lo envíen de nuevo.");
+  var intent = "intent://join?c=" + m[1] + "#Intent;scheme=planit;package=com.PlanIT.app;S.browser_fallback_url=" + encodeURIComponent(document.getElementById("more").href) + ";end";
+  var a = document.getElementById("open");
+  a.href = intent;
+  a.hidden = false;
+  if (/Android/i.test(navigator.userAgent)) location.href = intent;
+})();
+</script>
+</body>
+</html>
